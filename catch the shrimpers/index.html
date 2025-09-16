@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Catch the Shrimpers</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: #cce7ff;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      margin: 10px;
+    }
+    #game {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      border: 2px solid #333;
+      background: #e0f7fa;
+      overflow: hidden;
+    }
+    .shrimp {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .shrimp:hover {
+      transform: scale(1.2);
+    }
+    #score, #timer {
+      font-size: 20px;
+      margin: 10px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Catch the Shrimpers 🦐</h1>
+  <div id="score">Score: 0</div>
+  <div id="timer">Time: 60s</div>
+  <div id="game"></div>
+
+  <script>
+    const gameArea = document.getElementById("game");
+    const scoreDisplay = document.getElementById("score");
+    const timerDisplay = document.getElementById("timer");
+
+    let score = 0;
+    let timeLeft = 60;
+    let gameInterval, shrimpInterval;
+
+    // Example shrimp image (you can replace this URL with any shrimp pic you like)
+    const shrimpImg = "https://upload.wikimedia.org/wikipedia/commons/2/29/Penaeus_monodon.jpg";
+
+    function spawnShrimp() {
+      const shrimp = document.createElement("img");
+      shrimp.src = shrimpImg;
+      shrimp.classList.add("shrimp");
+
+      // Random position
+      const maxX = gameArea.clientWidth - 60;
+      const maxY = gameArea.clientHeight - 60;
+      shrimp.style.left = Math.random() * maxX + "px";
+      shrimp.style.top = Math.random() * maxY + "px";
+
+      shrimp.onclick = () => {
+        score++;
+        scoreDisplay.textContent = "Score: " + score;
+        shrimp.remove();
+      };
+
+      gameArea.appendChild(shrimp);
+
+      // Remove after 1.5 sec if not clicked
+      setTimeout(() => {
+        if (shrimp.parentNode) shrimp.remove();
+      }, 1500);
+    }
+
+    function startGame() {
+      score = 0;
+      timeLeft = 60;
+      scoreDisplay.textContent = "Score: 0";
+      timerDisplay.textContent = "Time: 60s";
+
+      gameInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = "Time: " + timeLeft + "s";
+        if (timeLeft <= 0) {
+          clearInterval(gameInterval);
+          clearInterval(shrimpInterval);
+          alert("Time's up! Final Score: " + score);
+        }
+      }, 1000);
+
+      shrimpInterval = setInterval(spawnShrimp, 800);
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
